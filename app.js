@@ -9,40 +9,36 @@ document.addEventListener("DOMContentLoaded", () => {
         renderTask(task)
     });
 
-    addTask.addEventListener("click", () => {
+    addTask.addEventListener('click', () => {
         const taskText = input.value.trim()
-        if(taskText === "")  return
+        if(taskText === '') return
         const newTask = {
             id : Date.now(),
             text : taskText,
             completed : false,
         }
-
         tasks.push(newTask)
         renderTask(newTask)
         saveTask()
         input.value = ""
-        console.log(tasks)
     })
 
-    function renderTask(task){
-        console.log(task)
-        const li = document.createElement("li")
+    function renderTask(task) {
+        const li = document.createElement('li')
         if(li.completed) li.classList.add('completed')
-        li.setAttribute("data-id",task.id)
-        li.innerHTML = 
-                        `
-                        <span>${task.text}</span>   
-                        <button>Delete</button>   `
+        li.setAttribute("data-id", task.id);
+        li.innerHTML = `
+                        <span>${task.text}</span>
+                        <button>Delete</button>`
 
         li.addEventListener("click", (e) => {
-            if(e.target.tagName === "BUTTON") return
-            task.completed = !task.completed
-            li.classList.toggle("completed")
+            if (e.target.tagName === "BUTTON") return;
+            task.completed = !task.completed;
+            li.classList.toggle("completed");
             saveTask()
-        })
+        });
 
-        li.querySelector('button').addEventListener('click',(e) => {
+        li.querySelector("button").addEventListener('click',(e) => {
             e.stopPropagation()
             tasks = tasks.filter(t => t.id !== task.id)
             li.remove()
@@ -50,10 +46,12 @@ document.addEventListener("DOMContentLoaded", () => {
         })
         
         taskList.appendChild(li)
+
     }
 
-    function saveTask(){
+    function saveTask() {
         localStorage.setItem("tasks", JSON.stringify(tasks))
     }
 
 })
+
